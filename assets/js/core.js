@@ -163,6 +163,8 @@
     return pressed === key;
   }
   document.addEventListener('keydown', function (e) {
+    // Leave text composition and previously handled events to their owner.
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
     var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
     for (var i = 0; i < shortcuts.length; i++) {
